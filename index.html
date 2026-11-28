@@ -27,6 +27,9 @@ html,body{height:100vh;width:100vw;overflow:hidden;font-family:monospace;backgro
 #resizer:hover::after,#resizer.dragging::after{background:#7A9CC6}
 #resizer.hidden{display:none}
 #tabs{display:flex;background:rgba(0,0,0,.25);border-bottom:1px solid var(--border)}
+  /* Double Click par Tabs Show/Hide */
+#tabs{transition:.25s}
+#tabs.hide-tabs{display:none}
 .tab{padding:10px 14px;font-size:12px;opacity:.6;cursor:pointer;border-right:1px solid var(--border)}
 .tab.active{opacity:1;background:rgba(122,156,198,.18);color:var(--accent2);border-bottom:2px solid var(--accent2);font-weight:700}
 #editor{flex:1}.CodeMirror{height:100%!important;background:transparent!important;font-size:14px}
@@ -94,6 +97,23 @@ let combinedActive='html';
 let cm=CodeMirror(document.getElementById('editor'),{value:DB.projects[DB.current].parts.html,mode:'htmlmixed',theme:'material-darker',lineNumbers:true,lineWrapping:true,autoCloseBrackets:true,autoCloseTags:true,matchBrackets:true});
 cm.on('change',()=>{let cur=DB.projects[DB.current];if(cur.lang==='htmlmixed'){cur.parts[combinedActive]=cm.getValue();}else{cur.html=cm.getValue();}cur.time=Date.now();saveDB();autoRun();});
 function setView(mode){
+  // DOUBLE CLICK - Code button par double click -> 3 Files dikhengi
+let tabsHidden = true;
+let tabsEl = document.getElementById('tabs');
+// Shuru me Tabs chhupa do
+tabsEl.classList.add('hide-tabs');
+
+let codeBtn = document.getElementById('viewCode');
+codeBtn.addEventListener('dblclick', function(){
+  tabsHidden = !tabsHidden;
+  if(tabsHidden){
+    tabsEl.classList.add('hide-tabs');
+  }else{
+    tabsEl.classList.remove('hide-tabs');
+  }
+});
+// Single Click par bhi Code view aaye - Double Click par Tabs aayen
+// Isliye viewCode ka purana kaam same rahega
   let L=document.getElementById('left'),R=document.getElementById('right'),Res=document.getElementById('resizer');
   document.getElementById('viewCode').classList.toggle('active',mode==='code');
   document.getElementById('viewSplit').classList.toggle('active',mode==='split');
