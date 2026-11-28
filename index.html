@@ -133,7 +133,7 @@ function addLog(text,type){
 function clearConsole(){document.getElementById('consoleOut').innerHTML='';}
 function showToast(msg){
   let t=document.getElementById('alertToast');
-  t.textContent='📢 '+msg; t.classList.add('show');
+  t.textContent=' '+msg; t.classList.add('show');
   setTimeout(()=>t.classList.remove('show'),3000);
 }
 window.addEventListener('message',e=>{
